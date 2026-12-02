@@ -155,3 +155,17 @@ h2 { font-family: 'Fraunces', serif; font-weight: 600; font-size: clamp(2rem, 5v
 .qual-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; gap: 8px; }
 .qual-card h3 { font-family: 'Fraunces', serif; font-size: 1.1rem; line-height: 1.3; }
 @media (max-width: 900px) { .acad-grid { grid-template-columns: 1fr; } .mod-row { grid-template-columns: 1fr 1fr 44px; } }
+
+/* ABOUT */
+.about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: start; margin-top: 28px; }
+.about-lead { font-family: 'Fraunces', serif; font-size: 1.5rem; line-height: 1.4; margin-bottom: 18px; }
+.about-text p { color: var(--muted); margin-bottom: 16px; max-width: 620px; }
+.about-text .about-lead { color: var(--text); }
+.about-card { background: var(--panel); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; gap: 18px; }
+.fact { display: flex; gap: 14px; align-items: flex-start; }
+.fact-icon { font-size: 1.4rem; }
+.fact strong, .chips-title { display: block; font-size: .75rem; text-transform: uppercase; letter-spacing: .07em; color: var(--accent); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.chip { background: var(--card); border: 1px solid var(--line); padding: 6px 14px; border-radius: 999px; font-size: .85rem; font-weight: 500; transition: transform .2s, border-color .2s, color .2s; cursor: default; }
+.chip:hover { transform: translateY(-3px) rotate(-3deg); border-color: var(--accent); color: var(--accent); }
+@media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; } }
