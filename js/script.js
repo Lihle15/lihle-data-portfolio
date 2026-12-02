@@ -129,3 +129,58 @@ function renderModules() {
 }
 
 loadAcademics();
+
+/* ---------- PROJECTS ---------- */
+const PROJ_GROUPS = { data: 'Data & Analytics', fullstack: 'Full-Stack', ai: 'AI' };
+let allProjects = [];
+let activeProj = 'all';
+
+async function loadProjects() {
+  try {
+    const res = await fetch('data/projects.json');
+    allProjects = await res.json();
+    renderProjFilters();
+    renderProjects();
+  } catch (err) {
+    document.getElementById('projGrid').innerHTML = '<p class="cert-empty">Could not load projects. Open the site with Live Server.</p>';
+  }
+}
+
+function renderProjFilters() {
+  const box = document.getElementById('projFilters');
+  const groups = ['all', ...Object.keys(PROJ_GROUPS)];
+  box.innerHTML = groups.map(g => {
+    const count = g === 'all' ? allProjects.length : allProjects.filter(p => p.group === g).length;
+    const label = g === 'all' ? 'All' : PROJ_GROUPS[g];
+    return `<button class="filter-btn ${g === activeProj ? 'active' : ''}" data-group="${g}">${label} <span>${count}</span></button>`;
+  }).join('');
+  box.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeProj = btn.dataset.group;
+      renderProjFilters();
+      renderProjects();
+    });
+  });
+}
+
+function renderProjects() {
+  const list = allProjects.filter(p => activeProj === 'all' || p.group === activeProj);
+  document.getElementById('projGrid').innerHTML = list.map(p => `
+    <article class="proj-card">
+      <div class="proj-thumb">
+        ${p.img ? `<img src="${p.img}" alt="${p.title} screenshot">` : icon(p.icon)}
+        ${p.status ? `<span class="proj-status">${p.status}</span>` : ''}
+      </div>
+      <div class="proj-body">
+        <h3>${p.title}</h3>
+        <p>${p.summary}</p>
+        ${p.stack.length ? `<div class="stack">${p.stack.map(s => `<span>${s}</span>`).join('')}</div>` : ''}
+        <div class="proj-links">
+          ${p.repo ? `<a href="${p.repo}" target="_blank" rel="noopener">GitHub ↗</a>` : ''}
+          ${p.demo ? `<a href="${p.demo}" target="_blank" rel="noopener">Live demo ↗</a>` : ''}
+        </div>
+      </div>
+    </article>`).join('');
+}
+
+loadProjects();
