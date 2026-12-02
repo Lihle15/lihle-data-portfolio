@@ -1,0 +1,17 @@
+{
+  "updated": "December 2026",
+  "items": [
+    {"n":1,"title":"Foundations","status":"done","tags":["What is data analytics","Descriptive","Diagnostic","Predictive","Prescriptive"]},
+    {"n":2,"title":"Excel & reporting","status":"done","tags":["Functions","VLOOKUP","Pivot tables","Charting"]},
+    {"n":3,"title":"Programming","status":"progress","tags":["Python","Pandas","Matplotlib","R"]},
+    {"n":4,"title":"SQL & databases","status":"done","tags":["SQL","Databases"]},
+    {"n":5,"title":"Data collection & cleanup","status":"progress","tags":["CSV files","APIs","Web scraping","Missing data","Duplicates","Outliers"]},
+    {"n":6,"title":"Descriptive statistics","status":"progress","tags":["Mean, median, mode","Variance","Standard deviation","Skewness","Distributions"]},
+    {"n":7,"title":"Data visualisation","status":"progress","tags":["Power BI","Tableau","Seaborn","Charts"]},
+    {"n":8,"title":"Statistical analysis","status":"next","tags":["Hypothesis testing","Correlation","Regression"]},
+    {"n":9,"title":"Machine learning","status":"progress","tags":["Supervised","Unsupervised","K-Means","Model evaluation"]},
+    {"n":10,"title":"Big data technologies","status":"next","tags":["Hadoop","Spark","MapReduce"]},
+    {"n":11,"title":"Deep learning (optional)","status":"next","tags":["Neural networks","TensorFlow","PyTorch"]},
+    {"n":12,"title":"Portfolio, community & growth","status":"progress","tags":["Portfolio projects","Kaggle","Certifications","Networking"]}
+  ]
+}

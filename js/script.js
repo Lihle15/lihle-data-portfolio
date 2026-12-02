@@ -198,3 +198,63 @@ if (menuBtn && navLinks) {
     menuBtn.setAttribute('aria-expanded', 'false');
   }));
 }
+
+/* ---------- ROADMAP ---------- */
+const RM_LABEL = { done: 'Done', progress: 'In progress', next: 'Up next' };
+let rmItems = [];
+let rmFilter = 'all';
+
+async function loadRoadmap() {
+  try {
+    const res = await fetch('data/roadmap.json');
+    const data = await res.json();
+    rmItems = data.items;
+    document.getElementById('rmUpdated').textContent = data.updated;
+    renderRmProgress();
+    renderRmFilters();
+    renderRoadmap();
+  } catch (err) {
+    document.getElementById('rmList').innerHTML = '<p class="cert-empty">Could not load the roadmap. Open the site with Live Server.</p>';
+  }
+}
+
+function renderRmProgress() {
+  const done = rmItems.filter(i => i.status === 'done').length;
+  const prog = rmItems.filter(i => i.status === 'progress').length;
+  const next = rmItems.filter(i => i.status === 'next').length;
+  const pct = Math.round((done + prog * 0.5) / rmItems.length * 100);
+  document.getElementById('rmPct').textContent = pct + '%';
+  document.getElementById('rmSummary').textContent = done + ' done · ' + prog + ' in progress · ' + next + ' up next';
+  setTimeout(() => { document.getElementById('rmFill').style.width = pct + '%'; }, 200);
+}
+
+function renderRmFilters() {
+  const box = document.getElementById('rmFilters');
+  const opts = ['all', 'done', 'progress', 'next'];
+  box.innerHTML = opts.map(o => {
+    const count = o === 'all' ? rmItems.length : rmItems.filter(i => i.status === o).length;
+    const label = o === 'all' ? 'All' : RM_LABEL[o];
+    return `<button class="filter-btn ${o === rmFilter ? 'active' : ''}" data-s="${o}">${label} <span>${count}</span></button>`;
+  }).join('');
+  box.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      rmFilter = btn.dataset.s;
+      renderRmFilters();
+      renderRoadmap();
+    });
+  });
+}
+
+function renderRoadmap() {
+  const list = rmItems.filter(i => rmFilter === 'all' || i.status === rmFilter);
+  document.getElementById('rmList').innerHTML = list.map(i => `
+    <article class="rm-item ${i.status}">
+      <div class="rm-card">
+        <div class="rm-head"><span class="rm-num">${String(i.n).padStart(2, '0')}</span><span class="rm-status">${RM_LABEL[i.status]}</span></div>
+        <h3>${i.title}</h3>
+        <div class="stack">${i.tags.map(t => `<span>${t}</span>`).join('')}</div>
+      </div>
+    </article>`).join('');
+}
+
+loadRoadmap();
