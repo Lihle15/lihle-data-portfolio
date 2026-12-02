@@ -62,3 +62,70 @@ function renderCerts() {
 
 document.getElementById('certSearch').addEventListener('input', renderCerts);
 loadCertificates();
+
+/* ---------- ACADEMICS ---------- */
+let acad = [];
+let acadYear = 2026;
+const avg = arr => arr.reduce((a, m) => a + m.s, 0) / arr.length;
+
+async function loadAcademics() {
+  try {
+    const res = await fetch('data/academics.json');
+    acad = await res.json();
+    renderAcadKpis();
+    renderYearChart();
+    renderYearFilters();
+    renderModules();
+  } catch (err) {
+    document.getElementById('acadKpis').innerHTML = '<p class="cert-empty">Could not load academic data. Open the site with Live Server.</p>';
+  }
+}
+
+function renderAcadKpis() {
+  const dist = acad.filter(m => m.s >= 75).length;
+  const best = Math.max(...acad.map(m => m.s));
+  const items = [
+    [acad.length, 'Modules passed', '100% pass rate'],
+    [avg(acad).toFixed(1) + '%', 'Overall average', 'Across all years'],
+    [dist, 'Distinctions', Math.round(dist / acad.length * 100) + '% of modules'],
+    [best + '%', 'Highest mark', 'Reached three times']
+  ];
+  document.getElementById('acadKpis').innerHTML = items.map(i =>
+    `<div class="kpi-card"><div class="kpi-num">${i[0]}</div><div class="kpi-label">${i[1]}</div><div class="kpi-sub">${i[2]}</div></div>`
+  ).join('');
+}
+
+function renderYearChart() {
+  const years = [...new Set(acad.map(m => m.y))];
+  document.getElementById('yearChart').innerHTML = years.map(y => {
+    const a = avg(acad.filter(m => m.y === y));
+    return `<div class="year-col"><span class="year-val">${a.toFixed(1)}%</span><div class="year-bar" style="height:${a * 2}px"></div><span class="year-lbl">${y}</span></div>`;
+  }).join('');
+}
+
+function renderYearFilters() {
+  const years = [...new Set(acad.map(m => m.y))];
+  const box = document.getElementById('yearFilters');
+  box.innerHTML = years.map(y =>
+    `<button class="filter-btn ${y === acadYear ? 'active' : ''}" data-year="${y}">${y}</button>`
+  ).join('');
+  box.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      acadYear = Number(btn.dataset.year);
+      renderYearFilters();
+      renderModules();
+    });
+  });
+}
+
+function renderModules() {
+  const list = acad.filter(m => m.y === acadYear);
+  document.getElementById('moduleList').innerHTML = list.map(m => `
+    <div class="mod-row">
+      <div class="mod-name"><strong>${m.m}</strong><small>${m.c}</small></div>
+      <div class="mod-bar"><div class="mod-fill ${m.s >= 75 ? 'dist' : ''}" style="width:${m.s}%"></div></div>
+      <span class="mod-mark">${m.s}%</span>
+    </div>`).join('');
+}
+
+loadAcademics();
