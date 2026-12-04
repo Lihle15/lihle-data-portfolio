@@ -406,3 +406,22 @@ main { position: relative !important; }
   .cv-glance { position: static; }
   .cv-viewer { display: none; }
 }
+
+/* CONTACT */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; margin-top: 28px; }
+.availability { display: inline-flex; align-items: center; gap: 10px; background: var(--panel); border: 1px solid var(--accent); border-radius: 999px; padding: 8px 18px; font-weight: 600; font-size: .9rem; margin: 6px 0 26px; }
+.pulse-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); animation: rmPulse 1.8s ease-in-out infinite; }
+.contact-links { display: flex; flex-direction: column; gap: 14px; }
+.contact-link { display: flex; align-items: center; gap: 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px; transition: border-color .2s, box-shadow .2s, transform .2s; }
+.contact-link:hover { border-color: var(--accent); box-shadow: var(--glow); transform: translateY(-2px); }
+.contact-link strong { display: block; font-size: .75rem; text-transform: uppercase; letter-spacing: .07em; color: var(--accent); }
+.contact-form { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; gap: 18px; }
+.contact-form label { display: flex; flex-direction: column; gap: 8px; font-weight: 600; font-size: .9rem; }
+.contact-form input, .contact-form textarea { background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 14px; padding: 13px 16px; font: inherit; font-weight: 400; resize: vertical; }
+.contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--accent); box-shadow: var(--glow); }
+.contact-form .btn { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
+.contact-form .btn:disabled { opacity: .6; cursor: wait; }
+.form-status { min-height: 1.4em; color: var(--accent); font-weight: 600; font-size: .92rem; }
+.hp { display: none; }
+.footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 40px 24px; border-top: 1px solid var(--line); }
+@media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }

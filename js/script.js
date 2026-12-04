@@ -258,3 +258,33 @@ function renderRoadmap() {
 }
 
 loadRoadmap();
+
+/* ---------- CONTACT ---------- */
+(function () {
+  var mail = document.getElementById('mailLink');
+  if (mail) {
+    var u = 'lihlemalopee', d = 'gmail.com';
+    mail.href = 'mailto:' + u + '@' + d;
+    mail.querySelector('.contact-val').textContent = u + '@' + d;
+  }
+  var form = document.getElementById('contactForm');
+  if (!form) return;
+  var status = document.getElementById('formStatus');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var btn = form.querySelector('button[type=submit]');
+    btn.disabled = true;
+    status.textContent = 'Sending...';
+    fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(new FormData(form)).toString()
+    }).then(function (r) {
+      if (!r.ok) throw new Error('failed');
+      form.reset();
+      status.textContent = "Thank you! Your message has been sent. I'll get back to you soon.";
+    }).catch(function () {
+      status.textContent = 'Something went wrong. Please email me directly instead.';
+    }).finally(function () { btn.disabled = false; });
+  });
+})();
