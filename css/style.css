@@ -463,3 +463,23 @@ main { position: relative !important; }
 .cb-typing span:nth-child(3) { animation-delay: .3s; }
 @keyframes cbDot { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-4px); } }
 @media (max-width: 600px) { .cb-panel { right: 12px; left: 12px; width: auto; bottom: 88px; } .cb-fab { right: 14px; bottom: 14px; } }
+
+/* ACADEMICS: QUALIFICATION GROUPS */
+.acad-grid { grid-template-columns: 1.1fr 1.2fr; }
+.year-chart { display: flex; align-items: flex-end; justify-content: stretch; gap: 16px; height: auto; border-bottom: 0; }
+.qgroup { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.qbars { display: flex; align-items: flex-end; justify-content: center; gap: 8px; height: 230px; border-bottom: 1px solid var(--line); }
+.qbars .year-col { flex: 1; min-width: 0; }
+.bar-hc { background: color-mix(in srgb, var(--accent) 40%, var(--panel)); }
+.bar-nd { background: var(--accent); }
+.bar-ad { background: var(--accent); box-shadow: var(--glow); }
+.qlabel { display: flex; flex-direction: column; gap: 2px; text-align: center; font-size: .74rem; padding-top: 8px; border-top: 3px solid var(--accent); }
+.qlabel.q-hc { border-top-color: color-mix(in srgb, var(--accent) 40%, var(--panel)); }
+.qlabel span { color: var(--muted); }
+#yearFilters { display: flex; flex-wrap: wrap; gap: 14px 22px; }
+.yr-group { display: flex; flex-direction: column; gap: 6px; }
+.yr-label { font-size: .72rem; text-transform: uppercase; letter-spacing: .07em; color: var(--accent); font-weight: 700; }
+.yr-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.mod-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: .9rem; }
+.mod-head span { color: var(--muted); }
+@media (max-width: 900px) { .acad-grid { grid-template-columns: 1fr; } }

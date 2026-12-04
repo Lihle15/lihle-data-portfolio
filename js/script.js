@@ -288,3 +288,49 @@ loadRoadmap();
     }).finally(function () { btn.disabled = false; });
   });
 })();
+
+/* ---------- ACADEMICS: grouped by qualification ---------- */
+const QUALS = [
+  { key: 'hc', name: 'Higher Certificate', years: [2022] },
+  { key: 'nd', name: 'National Diploma', years: [2023, 2024, 2025] },
+  { key: 'ad', name: 'Advanced Diploma', years: [2026] }
+];
+function qualOf(year) { return QUALS.find(q => q.years.includes(year)); }
+
+function renderYearChart() {
+  document.getElementById('yearChart').innerHTML = QUALS.map(q => {
+    const bars = q.years.map(y => {
+      const a = avg(acad.filter(m => m.y === y));
+      return `<div class="year-col"><span class="year-val">${a.toFixed(1)}%</span><div class="year-bar bar-${q.key}" style="height:${a * 2}px"></div><span class="year-lbl">${y}</span></div>`;
+    }).join('');
+    const mods = acad.filter(m => q.years.includes(m.y));
+    return `<div class="qgroup" style="flex:${q.years.length}"><div class="qbars">${bars}</div><div class="qlabel q-${q.key}"><strong>${q.name}</strong><span>${avg(mods).toFixed(1)}% avg</span></div></div>`;
+  }).join('');
+}
+
+function renderYearFilters() {
+  const box = document.getElementById('yearFilters');
+  box.innerHTML = QUALS.map(q =>
+    `<div class="yr-group"><span class="yr-label">${q.name}</span><div class="yr-btns">${q.years.map(y =>
+      `<button class="filter-btn ${y === acadYear ? 'active' : ''}" data-year="${y}">${y}</button>`).join('')}</div></div>`
+  ).join('');
+  box.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      acadYear = Number(btn.dataset.year);
+      renderYearFilters();
+      renderModules();
+    });
+  });
+}
+
+function renderModules() {
+  const list = acad.filter(m => m.y === acadYear);
+  const q = qualOf(acadYear);
+  const head = `<div class="mod-head"><strong>${q.name} · ${acadYear}</strong><span>${avg(list).toFixed(1)}% average · ${list.length} modules · ${list.filter(m => m.s >= 75).length} distinctions</span></div>`;
+  document.getElementById('moduleList').innerHTML = head + list.map(m => `
+    <div class="mod-row">
+      <div class="mod-name"><strong>${m.m}</strong><small>${m.c}</small></div>
+      <div class="mod-bar"><div class="mod-fill ${m.s >= 75 ? 'dist' : ''}" style="width:${m.s}%"></div></div>
+      <span class="mod-mark">${m.s}%</span>
+    </div>`).join('');
+}
