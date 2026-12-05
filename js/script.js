@@ -334,3 +334,39 @@ function renderModules() {
       <span class="mod-mark">${m.s}%</span>
     </div>`).join('');
 }
+
+/* ---------- CERTIFICATES: collapsible groups ---------- */
+const openCertGroups = new Set();
+
+function renderFilters() {
+  const box = document.getElementById('certFilters');
+  box.innerHTML = `<p class="cert-total"><strong>${allCerts.length}</strong> certificates in ${Object.keys(GROUP_LABELS).length} groups</p>`;
+}
+
+function renderCerts() {
+  const q = document.getElementById('certSearch').value.trim().toLowerCase();
+  const grid = document.getElementById('certGrid');
+  const html = Object.keys(GROUP_LABELS).map(g => {
+    const all = allCerts.filter(c => c.group === g);
+    const list = all.filter(c => (c.title + ' ' + c.issuer).toLowerCase().includes(q));
+    if (!list.length) return '';
+    const issuers = [...new Set(all.map(c => c.issuer.split('·')[0].trim()))].slice(0, 4).join(' · ');
+    const isOpen = q ? true : openCertGroups.has(g);
+    return `<details class="cert-group" data-g="${g}" ${isOpen ? 'open' : ''}>
+      <summary>
+        <span class="cg-main"><span class="cg-title">${GROUP_LABELS[g]}</span><span class="cg-issuers">${issuers}</span></span>
+        <span class="cg-count">${q ? list.length + ' of ' + all.length : all.length}</span>
+      </summary>
+      <div class="cg-list">${list.map(c => `
+        <a class="cg-row" href="${c.file}" target="_blank" rel="noopener">
+          <span class="cg-t">${c.title}<small>${c.issuer}${c.date ? ' · ' + c.date : ''}</small></span>
+          <span class="cg-go">View ↗</span>
+        </a>`).join('')}</div>
+    </details>`;
+  }).join('');
+  grid.innerHTML = html || '<p class="cert-empty">No certificates match your search.</p>';
+  grid.querySelectorAll('.cert-group').forEach(d => d.addEventListener('toggle', () => {
+    if (document.getElementById('certSearch').value.trim()) return;
+    if (d.open) openCertGroups.add(d.dataset.g); else openCertGroups.delete(d.dataset.g);
+  }));
+}

@@ -483,3 +483,31 @@ main { position: relative !important; }
 .mod-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: .9rem; }
 .mod-head span { color: var(--muted); }
 @media (max-width: 900px) { .acad-grid { grid-template-columns: 1fr; } }
+
+/* CERTIFICATES: COLLAPSIBLE GROUPS */
+#certGrid { display: flex; flex-direction: column; gap: 14px; }
+.cert-total { color: var(--muted); font-size: .95rem; }
+.cert-total strong { color: var(--accent); font-family: var(--display); font-size: 1.5rem; margin-right: 4px; }
+.cert-group { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: border-color .2s, box-shadow .2s; }
+.cert-group:hover, .cert-group[open] { border-color: var(--accent); }
+.cert-group[open] { box-shadow: var(--glow); }
+.cert-group summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 24px; cursor: pointer; }
+.cert-group summary::-webkit-details-marker { display: none; }
+.cert-group summary::after { content: '+'; color: var(--accent); font-size: 1.7rem; line-height: 1; margin-left: 4px; font-weight: 300; }
+.cert-group[open] summary::after { content: '\2212'; }
+.cg-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.cg-title { font-family: var(--display); font-weight: 800; font-size: 1.15rem; }
+.cg-issuers { color: var(--muted); font-size: .85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cg-count { background: var(--accent); color: #fff; font-weight: 700; font-size: .8rem; padding: 4px 12px; border-radius: 999px; white-space: nowrap; }
+.cg-list { border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; }
+.cg-row { display: flex; align-items: center; gap: 12px; padding: 14px 24px; border-bottom: 1px solid var(--line); transition: background .15s; }
+.cg-row:hover { background: var(--panel); }
+.cg-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-weight: 600; font-size: .92rem; line-height: 1.35; }
+.cg-t small { font-weight: 400; color: var(--muted); font-size: .78rem; }
+.cg-go { color: var(--accent); font-weight: 700; font-size: .82rem; white-space: nowrap; }
+@media (max-width: 800px) {
+  .cg-list { grid-template-columns: 1fr; }
+  .cg-issuers { display: none; }
+  .cert-group summary { padding: 16px 18px; }
+  .cg-row { padding: 12px 18px; }
+}
