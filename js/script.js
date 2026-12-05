@@ -415,3 +415,13 @@ function renderProjects() {
     openLightbox(p.img, p.title + ' preview');
   }));
 }
+
+/* ---------- PROJECT ILLUSTRATIONS: full-colour versions ---------- */
+const ART_COLOUR = {
+  data: '<rect class="bg" width="320" height="180"/><g class="grid"><path d="M0 45H320M0 90H320M0 135H320"/></g><rect class="c1" x="40" y="100" width="26" height="50" rx="4"/><rect class="c2" x="82" y="78" width="26" height="72" rx="4"/><rect class="c3" x="124" y="92" width="26" height="58" rx="4"/><rect class="c1" x="166" y="56" width="26" height="94" rx="4"/><rect class="c2" x="208" y="70" width="26" height="80" rx="4"/><rect class="c3" x="250" y="38" width="26" height="112" rx="4"/><path class="ln" d="M30 120L95 92L150 104L200 62L255 76L295 36"/><circle class="dt" cx="295" cy="36" r="6"/>',
+  fullstack: '<rect class="bg" width="320" height="180"/><rect class="win" x="36" y="22" width="248" height="140" rx="12"/><circle cx="54" cy="38" r="4" fill="#F87171"/><circle cx="68" cy="38" r="4" fill="#FBBF24"/><circle cx="82" cy="38" r="4" fill="#34D399"/><rect class="c1" x="48" y="56" width="52" height="94" rx="6"/><rect class="c2" x="110" y="56" width="82" height="38" rx="6"/><rect class="c3" x="200" y="56" width="72" height="38" rx="6"/><rect class="soft" x="110" y="102" width="162" height="48" rx="6"/><rect class="line" x="122" y="116" width="100" height="6" rx="3"/><rect class="line" x="122" y="130" width="64" height="6" rx="3"/>',
+  ai: '<rect class="bg" width="320" height="180"/><rect class="c1" x="40" y="28" width="156" height="42" rx="16"/><rect class="line" x="56" y="42" width="96" height="6" rx="3"/><rect class="line" x="56" y="54" width="62" height="6" rx="3"/><rect class="c3" x="124" y="84" width="156" height="42" rx="16"/><rect class="line" x="140" y="98" width="100" height="6" rx="3"/><rect class="line" x="140" y="110" width="70" height="6" rx="3"/><circle class="c2" cx="60" cy="150" r="5"/><circle class="c1" cx="78" cy="150" r="5"/><circle class="c3" cx="96" cy="150" r="5"/><path class="spark" d="M262 30l5 14 14 5-14 5-5 14-5-14-14-5 14-5z"/>'
+};
+function art(g) {
+  return `<svg class="art art-${g}" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART_COLOUR[g] || ART_COLOUR.ai}</svg>`;
+}

@@ -559,3 +559,19 @@ h2 .accent { text-shadow: none; }
 .lb { position: fixed; inset: 0; z-index: 100; background: rgba(5, 3, 4, .88); display: grid; place-items: center; padding: 24px; cursor: zoom-out; }
 .lb img { max-width: min(1200px, 94vw); max-height: 88vh; border-radius: 14px; border: 1px solid var(--accent); box-shadow: var(--glow); }
 .lb-close { position: absolute; top: 16px; right: 22px; background: none; border: 0; color: #fff; font-size: 2.4rem; line-height: 1; cursor: pointer; }
+
+/* PROJECT ILLUSTRATIONS: full-colour palettes */
+.art-data { --bg: #0E2233; --c1: #38BDF8; --c2: #2DD4BF; --c3: #FBBF24; }
+.art-fullstack { --bg: #17163A; --c1: #6366F1; --c2: #22C55E; --c3: #F59E0B; }
+.art-ai { --bg: #24123F; --c1: #8B5CF6; --c2: #38BDF8; --c3: #FB923C; }
+.art .bg { fill: var(--bg); }
+.art .c1 { fill: var(--c1); }
+.art .c2 { fill: var(--c2); }
+.art .c3 { fill: var(--c3); }
+.art .grid path { stroke: rgba(255, 255, 255, .09); fill: none; }
+.art .ln { fill: none; stroke: #E2E8F0; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; opacity: .9; }
+.art .dt { fill: var(--c3); }
+.art .win { fill: rgba(255, 255, 255, .07); stroke: rgba(255, 255, 255, .16); }
+.art .soft { fill: rgba(255, 255, 255, .10); }
+.art .line { fill: #fff; opacity: .7; }
+.art .spark { fill: #FDE68A; }
