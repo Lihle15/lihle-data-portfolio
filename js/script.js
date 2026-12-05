@@ -370,3 +370,48 @@ function renderCerts() {
     if (d.open) openCertGroups.add(d.dataset.g); else openCertGroups.delete(d.dataset.g);
   }));
 }
+
+/* ---------- PROJECTS: illustrated thumbnails and lightbox ---------- */
+const ART = {
+  data: '<rect class="p" width="320" height="180"/><g class="g"><path d="M0 45H320M0 90H320M0 135H320"/></g><g class="a"><rect x="40" y="100" width="26" height="50" rx="4"/><rect x="82" y="78" width="26" height="72" rx="4"/><rect x="124" y="92" width="26" height="58" rx="4"/><rect x="166" y="56" width="26" height="94" rx="4"/><rect x="208" y="70" width="26" height="80" rx="4"/><rect x="250" y="38" width="26" height="112" rx="4"/></g><path class="l" d="M30 120L95 92L150 104L200 62L255 76L295 36"/><circle class="d" cx="295" cy="36" r="6"/>',
+  fullstack: '<rect class="p" width="320" height="180"/><rect class="w" x="36" y="22" width="248" height="140" rx="12"/><circle class="a" cx="54" cy="38" r="4"/><circle class="a2" cx="68" cy="38" r="4"/><circle class="a2" cx="82" cy="38" r="4"/><rect class="a2" x="48" y="56" width="52" height="94" rx="6"/><rect class="a" x="110" y="56" width="82" height="38" rx="6"/><rect class="a2" x="200" y="56" width="72" height="38" rx="6"/><rect class="a2" x="110" y="102" width="162" height="48" rx="6"/>',
+  ai: '<rect class="p" width="320" height="180"/><rect class="a2" x="40" y="28" width="156" height="42" rx="16"/><rect class="a" x="124" y="84" width="156" height="42" rx="16"/><circle class="a2" cx="60" cy="150" r="5"/><circle class="a" cx="78" cy="150" r="5"/><circle class="a2" cx="96" cy="150" r="5"/><path class="d" d="M262 30l5 14 14 5-14 5-5 14-5-14-14-5 14-5z"/>'
+};
+function art(g) {
+  return `<svg class="art" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART[g] || ART.ai}</svg>`;
+}
+
+function openLightbox(src, alt) {
+  const box = document.createElement('div');
+  box.className = 'lb';
+  box.innerHTML = `<img src="${src}" alt="${alt}"><button class="lb-close" aria-label="Close">&times;</button>`;
+  const close = () => { box.remove(); document.removeEventListener('keydown', onKey); };
+  const onKey = e => { if (e.key === 'Escape') close(); };
+  box.addEventListener('click', close);
+  document.addEventListener('keydown', onKey);
+  document.body.appendChild(box);
+}
+
+function renderProjects() {
+  const list = allProjects.filter(p => activeProj === 'all' || p.group === activeProj);
+  const grid = document.getElementById('projGrid');
+  grid.innerHTML = list.map((p, i) => `
+    <article class="proj-card">
+      ${p.img
+        ? `<button class="proj-thumb zoomable" data-i="${i}" aria-label="View larger image of ${p.title}"><img src="${p.img}" alt="${p.title} preview" loading="lazy">${p.status ? `<span class="proj-status">${p.status}</span>` : ''}</button>`
+        : `<div class="proj-thumb">${art(p.group)}${p.status ? `<span class="proj-status">${p.status}</span>` : ''}</div>`}
+      <div class="proj-body">
+        <h3>${p.title}</h3>
+        <p>${p.summary}</p>
+        ${p.stack.length ? `<div class="stack">${p.stack.map(s => `<span>${s}</span>`).join('')}</div>` : ''}
+        <div class="proj-links">
+          ${p.demo ? `<a href="${p.demo}" target="_blank" rel="noopener">Live demo ↗</a>` : ''}
+          ${p.repo ? `<a href="${p.repo}" target="_blank" rel="noopener">GitHub ↗</a>` : ''}
+        </div>
+      </div>
+    </article>`).join('');
+  grid.querySelectorAll('.zoomable').forEach(b => b.addEventListener('click', () => {
+    const p = list[Number(b.dataset.i)];
+    openLightbox(p.img, p.title + ' preview');
+  }));
+}

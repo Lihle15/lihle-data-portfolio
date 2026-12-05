@@ -543,3 +543,19 @@ h2 .accent { text-shadow: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* PROJECT THUMBNAILS */
+.proj-thumb { height: auto; aspect-ratio: 16 / 9; padding: 0; border: 0; width: 100%; display: block; position: relative; overflow: hidden; background: var(--panel); }
+.proj-thumb img, .proj-thumb .art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+.proj-thumb.zoomable { cursor: zoom-in; }
+.proj-thumb svg { padding: 0; background: none; border-radius: 0; width: 100%; height: 100%; }
+.art .p { fill: var(--panel); }
+.art .g path { stroke: var(--line); stroke-width: 1; fill: none; }
+.art .a { fill: var(--accent); }
+.art .a2 { fill: color-mix(in srgb, var(--accent) 35%, var(--card)); }
+.art .w { fill: var(--card); stroke: var(--line); }
+.art .l { fill: none; stroke: var(--text); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
+.art .d { fill: var(--text); }
+.lb { position: fixed; inset: 0; z-index: 100; background: rgba(5, 3, 4, .88); display: grid; place-items: center; padding: 24px; cursor: zoom-out; }
+.lb img { max-width: min(1200px, 94vw); max-height: 88vh; border-radius: 14px; border: 1px solid var(--accent); box-shadow: var(--glow); }
+.lb-close { position: absolute; top: 16px; right: 22px; background: none; border: 0; color: #fff; font-size: 2.4rem; line-height: 1; cursor: pointer; }
