@@ -425,3 +425,28 @@ const ART_COLOUR = {
 function art(g) {
   return `<svg class="art art-${g}" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART_COLOUR[g] || ART_COLOUR.ai}</svg>`;
 }
+
+/* ---------- PROJECTS: real screenshots with labels ---------- */
+function renderProjects() {
+  const list = allProjects.filter(p => activeProj === 'all' || p.group === activeProj);
+  const grid = document.getElementById('projGrid');
+  grid.innerHTML = list.map((p, i) => `
+    <article class="proj-card">
+      ${p.img
+        ? `<button class="proj-thumb zoomable" data-i="${i}" aria-label="View larger image of ${p.title}"><img src="${p.img}" alt="${p.title} preview" loading="lazy">${p.status ? `<span class="proj-status">${p.status}</span>` : ''}${p.imgLabel ? `<span class="img-label">${p.imgLabel}</span>` : ''}</button>`
+        : `<div class="proj-thumb">${art(p.group)}${p.status ? `<span class="proj-status">${p.status}</span>` : ''}</div>`}
+      <div class="proj-body">
+        <h3>${p.title}</h3>
+        <p>${p.summary}</p>
+        ${p.stack.length ? `<div class="stack">${p.stack.map(s => `<span>${s}</span>`).join('')}</div>` : ''}
+        <div class="proj-links">
+          ${p.demo ? `<a href="${p.demo}" target="_blank" rel="noopener">Live demo ↗</a>` : ''}
+          ${p.repo ? `<a href="${p.repo}" target="_blank" rel="noopener">GitHub ↗</a>` : ''}
+        </div>
+      </div>
+    </article>`).join('');
+  grid.querySelectorAll('.zoomable').forEach(b => b.addEventListener('click', () => {
+    const p = list[Number(b.dataset.i)];
+    openLightbox(p.img, p.title + ' preview');
+  }));
+}

@@ -575,3 +575,7 @@ h2 .accent { text-shadow: none; }
 .art .soft { fill: rgba(255, 255, 255, .10); }
 .art .line { fill: #fff; opacity: .7; }
 .art .spark { fill: #FDE68A; }
+
+/* PROJECT IMAGES */
+.proj-thumb img { object-fit: contain; object-position: center; background: var(--panel); }
+.img-label { position: absolute; left: 12px; bottom: 12px; background: rgba(10, 7, 9, .75); color: #fff; font-size: .68rem; font-weight: 600; letter-spacing: .04em; padding: 4px 10px; border-radius: 999px; }
