@@ -511,3 +511,35 @@ main { position: relative !important; }
   .cert-group summary { padding: 16px 18px; }
   .cg-row { padding: 12px 18px; }
 }
+
+/* ===== CALMER NEON ===== */
+:root { --glow: 0 6px 18px rgba(232, 85, 138, .16); }
+[data-theme="dark"] {
+  --glow: 0 0 10px rgba(255, 79, 163, .30), 0 0 26px rgba(255, 79, 163, .10);
+  --line: rgba(255, 79, 163, .16);
+  --glow-bg: rgba(255, 79, 163, .07);
+}
+h2 .accent { text-shadow: none; }
+.rm-pct { text-shadow: none; }
+.h1-outline { filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 60%, transparent)); }
+.btn-primary, .nav-cta, .stat-card, .kpi-card, .about-card { box-shadow: none; }
+.btn-primary:hover, .nav-cta:hover { box-shadow: var(--glow); }
+#bgCanvas { opacity: .4 !important; }
+.pulse-dot, .rm-item.progress::before { animation-duration: 3s; }
+
+/* dark text on bright pink: readable and on-style */
+[data-theme="dark"] .btn-primary,
+[data-theme="dark"] .nav-cta,
+[data-theme="dark"] .filter-btn.active,
+[data-theme="dark"] .filter-btn.active span,
+[data-theme="dark"] .cg-count,
+[data-theme="dark"] .cb-fab,
+[data-theme="dark"] .cb-send,
+[data-theme="dark"] .cb-msg.user,
+[data-theme="dark"] .rm-item.done .rm-status,
+[data-theme="dark"] .brand-mark { color: #0A0709; }
+
+/* respect people who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
